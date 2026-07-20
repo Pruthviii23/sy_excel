@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Remarks Updater{% endblock %}
+{% block content %}
+
+<a class="back-link" href="/">&larr; All tools</a>
+
+<section class="tool-header">
+  <p class="eyebrow">Tool 02</p>
+  <h1>Remarks Updater</h1>
+  <p class="hero-sub">Matches remarks sheets back onto your master sheet by Meter No, resolves each row's latest remark, and gives you an updated master file with a fresh dropdown column ready for the next round.</p>
+</section>
+
+<section class="work-area">
+  <form id="upload-form" class="panel">
+    <div class="field">
+      <label for="master_file">Master sheet <span class="label-hint">(the file from the Sub-Division Splitter)</span></label>
+      <div id="master-dropzone" class="dropzone">
+        <input type="file" id="master_file" name="master_file" accept=".xlsx,.xls" hidden />
+        <div class="dropzone-inner">
+          <span class="dropzone-icon" aria-hidden="true">&#8595;</span>
+          <p id="master-dropzone-text">Drop master sheet here, or <span class="link-text">browse</span></p>
+          <p class="dropzone-hint">.xlsx or .xls, one file</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="remarks_files">Remarks sheets <span class="label-hint">(one or more, can be messy)</span></label>
+      <div id="remarks-dropzone" class="dropzone">
+        <input type="file" id="remarks_files" name="remarks_files" accept=".xlsx,.xls" multiple hidden />
+        <div class="dropzone-inner">
+          <span class="dropzone-icon" aria-hidden="true">&#8595;</span>
+          <p id="remarks-dropzone-text">Drop remarks sheets here, or <span class="link-text">browse</span></p>
+          <p class="dropzone-hint">.xlsx or .xls, multiple allowed</p>
+        </div>
+      </div>
+      <ul id="remarks-file-list" class="file-list"></ul>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submit-btn">
+      <span id="submit-label">Build updated sheet</span>
+    </button>
+  </form>
+
+  <div class="panel result-panel" id="result-panel">
+    <div id="state-idle" class="state">
+      <span class="tabs-graphic" aria-hidden="true">
+        <span class="tab tab-1"></span>
+        <span class="tab tab-2"></span>
+        <span class="tab tab-3"></span>
+      </span>
+      <p>Upload both the master sheet and remarks sheets to get started.</p>
+    </div>
+
+    <div id="state-loading" class="state hidden">
+      <span class="spinner" aria-hidden="true"></span>
+      <p id="loading-text">Reading the master sheet&hellip;</p>
+    </div>
+
+    <div id="state-error" class="state hidden">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <p id="error-text"></p>
+    </div>
+
+    <div id="state-success" class="state hidden">
+      <p class="success-label">Download started</p>
+      <p class="filename-chip"><span id="success-filename"></span></p>
+
+      <ul class="stats-list" id="stats-list"></ul>
+
+      <div id="warnings-box" class="warnings-box hidden">
+        <p class="warnings-title">Skipped while reading remarks sheets</p>
+        <ul id="warnings-list"></ul>
+      </div>
+
+      <p class="convert-hint">Rows in bright red had the same meter number in more than one remarks sheet &mdash; check those by hand.</p>
+      <button type="button" id="start-over-btn" class="text-btn start-over">Start over &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/remarks_updater.js') }}"></script>
+{% endblock %}

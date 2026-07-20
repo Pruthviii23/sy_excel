@@ -1,0 +1,8 @@
+.env
+credentials/service_account.json
+uploads/*
+!uploads/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Sub-Division Sheet Splitter{% endblock %}
+{% block content %}
+
+<a class="back-link" href="/">&larr; All tools</a>
+
+<section class="tool-header">
+  <p class="eyebrow">Tool 01</p>
+  <h1>Sub-Division Sheet Splitter</h1>
+  <p class="hero-sub">Reads the <code>communicating</code> and <code>non communicating</code> sheets, keeps rows for the store you pick, then lets you choose which sub divisions to include before it builds the Excel file.</p>
+</section>
+
+<section class="work-area">
+  <form id="upload-form" class="panel">
+    <div class="field">
+      <label for="excel_file">Excel workbook</label>
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="excel_file" name="excel_file" accept=".xlsx,.xls" hidden />
+        <div class="dropzone-inner">
+          <span class="dropzone-icon" aria-hidden="true">&#8595;</span>
+          <p id="dropzone-text">Drop workbook here, or <span class="link-text">browse</span></p>
+          <p class="dropzone-hint">.xlsx or .xls</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="store_name">Store</label>
+      <select id="store_name" name="store_name" required>
+        <option value="" disabled selected>Choose a store&hellip;</option>
+        {% for store in stores %}
+          <option value="{{ store.value }}">{{ store.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="submit-btn" id="inspect-btn">
+      <span id="inspect-label">Find sub divisions</span>
+    </button>
+  </form>
+
+  <div class="panel result-panel" id="result-panel">
+    <div id="state-idle" class="state">
+      <span class="tabs-graphic" aria-hidden="true">
+        <span class="tab tab-1"></span>
+        <span class="tab tab-2"></span>
+        <span class="tab tab-3"></span>
+      </span>
+      <p>Upload a workbook and pick a store to see its sub divisions.</p>
+    </div>
+
+    <div id="state-loading" class="state hidden">
+      <span class="spinner" aria-hidden="true"></span>
+      <p id="loading-text">Reading the workbook&hellip;</p>
+    </div>
+
+    <div id="state-error" class="state hidden">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <p id="error-text"></p>
+    </div>
+
+    <div id="state-select" class="state state-select hidden">
+      <div class="select-header">
+        <h3 id="select-store"></h3>
+        <div class="select-all-toggle">
+          <button type="button" id="select-all-btn" class="text-btn">All</button>
+          <span class="select-divider">/</span>
+          <button type="button" id="select-none-btn" class="text-btn">None</button>
+        </div>
+      </div>
+      <ul id="sub-division-list" class="checklist"></ul>
+      <button type="button" id="build-btn" class="submit-btn build-btn">
+        <span id="build-label">Download Excel</span>
+      </button>
+    </div>
+
+    <div id="state-success" class="state hidden">
+      <p class="success-label">Download started</p>
+      <h3 id="success-store"></h3>
+      <p class="filename-chip"><span id="success-filename"></span></p>
+      <ul id="success-breakdown" class="breakdown-list"></ul>
+      <p class="convert-hint">To turn this into a Google Sheet: drag the file into Google Drive, right-click it, and choose <strong>Open with &rarr; Google Sheets</strong>.</p>
+      <button type="button" id="start-over-btn" class="text-btn start-over">Start over &rarr;</button>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/store_filter.js') }}"></script>
+{% endblock %}

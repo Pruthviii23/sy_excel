@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sheet Tools{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Excel in &rarr; organized Excel out</p>
+  <h1>Pick a tool</h1>
+  <p class="hero-sub">Each card below is one conversion job. Upload a workbook, fill the small form, download a freshly organized Excel file &mdash; import it into Google Sheets yourself if you need it there.</p>
+</section>
+
+<section class="tool-grid">
+  {% for tool in tools %}
+    {% if tool.available %}
+      <a class="tool-card" href="{{ tool.url }}">
+        <span class="tool-index">{{ '%02d' % loop.index }}</span>
+        <h2>{{ tool.name }}</h2>
+        <p>{{ tool.description }}</p>
+        <span class="tool-cta">Open &rarr;</span>
+      </a>
+    {% else %}
+      <div class="tool-card tool-card--soon">
+        <span class="tool-index">{{ '%02d' % loop.index }}</span>
+        <h2>{{ tool.name }}</h2>
+        <p>{{ tool.description }}</p>
+        <span class="tool-cta">Coming soon</span>
+      </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}
